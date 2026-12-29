@@ -14,6 +14,7 @@ reproducible and an update is a reviewable diff.
 | Test fixture | upstream commit + SHA-256 | `tools/fixtures/fetch_fixture.py` |
 | Basemap data | upstream commit + SHA-256 (provenance) | `web/public/map/README.md` |
 | apt packages (decoder) | **not** version-pinned: installed from the GPG-signed Ubuntu archive at build time, so rebuilds pick up security fixes | `decoder/Dockerfile` |
+| apk packages (web) | **not** version-pinned: `apk upgrade` from the signed Alpine archive at build time, because the nginx image trails Alpine's fixes | `web/Dockerfile` |
 
 ## Automation
 
