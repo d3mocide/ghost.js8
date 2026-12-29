@@ -99,6 +99,15 @@ jobs:
         with:
           persist-credentials: false
       - run: docker build -t ghostjs8-${{ matrix.image }}:ci ${{ matrix.image }}/
+      - name: Web image starts unprivileged and serves the UI
+        if: matrix.image == 'web'
+        run: |
+          docker run -d --name web --cap-drop ALL --security-opt no-new-privileges:true -p 8080:8080 ghostjs8-web:ci
+          for i in $(seq 1 20); do
+            [ "$(docker inspect web --format '{{.State.Health.Status}}')" = healthy ] && break; sleep 2
+          done
+          curl -fsS http://127.0.0.1:8080/ | grep -qi '<!doctype html' && test "$(docker exec web id -u)" = 101 && echo "web ok" && exit 0
+          docker logs web; exit 1
       - name: Bridge image can write FLAC (soundfile + bundled libsndfile)
         if: matrix.image == 'bridge'
         run: >

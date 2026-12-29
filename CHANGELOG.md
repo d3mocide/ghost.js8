@@ -3,6 +3,13 @@
 All notable changes. Versions follow SemVer; the protocol version (`v`) is
 tracked separately in `docs/protocol.md`.
 
+## [0.2.1] — 2026-12-29
+
+- Security refresh of the images, no functional change. The web image moves to
+  `nginx-unprivileged:alpine-slim` with Alpine's current fixes applied at build time
+  (drops curl, brotli, libxml2, libxslt and X11 libraries; clears CVE-2026-111497 and
+  CVE-2026-125350). New Python and Ubuntu base digests for the bridge and decoder.
+
 ## [0.2.0] — 2026-10-30
 
 - **Compose now pulls the published images by default** (`ghcr.io/d3mocide/ghostjs8-*`,
